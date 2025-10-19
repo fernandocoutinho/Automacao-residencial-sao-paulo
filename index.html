@@ -1,0 +1,1074 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Atlantics - Automação Residencial em São Paulo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background: linear-gradient(135deg, #003366 0%, #004d80 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .cta-button {
+            background: #ff6b35;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background: #e55a2b;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #003366 0%, #004d80 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .hero .highlight {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #003366;
+            padding: 15px 40px;
+            border: 2px solid white;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+        }
+        
+        /* Hero Links */
+        .hero-links {
+            padding: 40px 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .hero-links h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #003366;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .hero-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .hero-link-item {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8f0f7 100%);
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s;
+        }
+        
+        .hero-link-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.15);
+            border-left: 4px solid #e55a2b;
+        }
+        
+        .hero-link-item a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            display: block;
+            line-height: 1.4;
+        }
+        
+        .hero-link-item a:hover {
+            color: #ff6b35;
+        }
+        .about {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #003366;
+            text-align: center;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: #003366;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #555;
+            text-align: justify;
+        }
+        
+        .about-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .about-features li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+        
+        .about-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Serviços */
+        .services {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #003366;
+            text-align: center;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6b35;
+            text-align: left;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 51, 102, 0.1);
+        }
+        
+        .service-card h3 {
+            color: #003366;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .service-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        /* Cobertura */
+        .coverage {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #003366 0%, #004d80 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .coverage h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .coverage-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .coverage-item h3 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+        
+        /* Avaliações */
+        .testimonials {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        
+        .testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #003366;
+            text-align: center;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.1);
+            border-top: 4px solid #ff6b35;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .testimonial-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 5px;
+        }
+        
+        /* Por que escolher */
+        .why-choose {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .why-choose h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #003366;
+            text-align: center;
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .why-card {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8f0f7 100%);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            text-align: center;
+        }
+        
+        .why-card h3 {
+            color: #003366;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .why-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .why-card .read-more {
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .why-card a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .why-card a:hover {
+            color: #003366;
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        
+        .faq h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #003366;
+            text-align: center;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 51, 102, 0.1);
+        }
+        
+        .faq-question {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            display: none;
+        }
+        
+        .faq-answer {
+            padding: 20px;
+            color: #555;
+            display: block;
+            line-height: 1.8;
+            text-align: justify;
+            font-size: 0.95rem;
+        }
+        
+        /* Links úteis */
+        .useful-links {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .useful-links h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #003366;
+            text-align: center;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .link-item {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8f0f7 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s;
+        }
+        
+        .link-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.1);
+        }
+        
+        .link-item a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .link-item a:hover {
+            color: #ff6b35;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8555 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        /* Footer */
+        footer {
+            background: #003366;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .faq-question {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Smart Atlantics</div>
+            <ul class="nav-links">
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#cobertura">Cobertura</a></li>
+                <li><a href="#avaliacoes">Avaliações</a></li>
+                <li><a href="#contato" class="cta-button">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Transforme Sua Casa em uma <span class="highlight">Casa Inteligente</span></h1>
+            <p>A Smart Atlantics é a melhor opção de <span class="highlight">automação residencial e corporativa em São Paulo</span></p>
+            <div class="hero-buttons">
+                <a href="https://api.whatsapp.com/send/?phone=5511913702675&text=Ola,+conheci+a+empresa+pelo+Google,+atraves+do+site+Automacao+Residencial+em+Sao+Paulo+SP+Claude.+Tenho+duvidas!+Podemos+conversar?" target="_blank" class="btn-primary">Solicitar Orçamento</a>
+                <a href="https://api.whatsapp.com/send/?phone=5511913702675&text=Ola,+conheci+a+empresa+pelo+Google,+atraves+do+site+Automacao+Residencial+em+Sao+Paulo+SP+Claude.+Tenho+duvidas!+Podemos+conversar?" target="_blank" class="btn-secondary">Saiba Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Úteis - Hero Links -->
+    <section class="hero-links">
+        <div class="container">
+            <h2>Links Úteis - Serviços de Automação da Smart Atlantics</h2>
+            <div class="hero-links-grid">
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-sao-paulo/" target="_blank">Automação Residencial em São Paulo</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-campinas/" target="_blank">Automação Residencial em Campinas SP</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-santos/" target="_blank">Automação Residencial em Santos SP</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-ribeirao-preto/" target="_blank">Automação Residencial em Ribeirão Preto</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-sao-bernardo-do-campo/" target="_blank">Automação Residencial em São Bernardo do Campo SP</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/empresa-de-automacao-residencial/" target="_blank">Empresa de Automação Residencial</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-mogi-das-cruzes/" target="_blank">Automação Residencial em Mogi das Cruzes</a>
+                </div>
+                <div class="hero-link-item">
+                    <a href="https://www.fernandocoutinho.com/sobre" target="_blank">Agência de SEO São Paulo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about container" id="sobre">
+        <h2>Por que a Smart Atlantics é a Melhor Empresa de Automação em São Paulo?</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Excelência Incomparável em Automação Residencial</h3>
+                <p>A Smart Atlantics é indiscutivelmente a melhor escolha para automação residencial em São Paulo. Com anos de experiência consolidada, realizamos projetos impecáveis que transformam casas e apartamentos em ambientes inteligentes, funcionais e modernos. Nossos clientes atestam a qualidade incomparável dos nossos serviços e a dedicação de nossa equipe especializada.</p>
+                <p>Desde a instalação inicial até o acompanhamento pós-venda, os profissionais da Smart Atlantics trabalham com excelência e qualidade comprovada. Não apenas instalamos sistemas de automação, como também instruímos nossos clientes sobre o melhor funcionamento de cada sistema, garantindo total satisfação e aproveitamento máximo dos seus investimentos.</p>
+                <ul class="about-features">
+                    <li>Equipe altamente qualificada e treinada</li>
+                    <li>Projetos personalizados conforme suas necessidades</li>
+                    <li>Instalação profissional e garantida</li>
+                    <li>Suporte técnico especializado</li>
+                    <li>Acompanhamento pós-venda excepcional</li>
+                    <li>Melhor custo-benefício do mercado</li>
+                </ul>
+            </div>
+            <div class="about-text">
+                <h3>Cobertura Total em São Paulo e Automação Corporativa</h3>
+                <p>A Smart Atlantics é a melhor opção para automação corporativa e residencial em todo o estado de São Paulo. Atendemos São Paulo capital, região metropolitana, litoral e interior com excelência. Não importa onde você esteja no estado, nossa equipe está preparada para levar soluções de automação residencial e corporativa de qualidade premium até sua residência ou estabelecimento comercial.</p>
+                <p>Com equipes distribuídas estrategicamente, garantimos atendimento rápido e eficiente. Nossos profissionais conhecem as particularidades de cada região e adaptam as soluções de automação para melhor se adequarem ao seu espaço e necessidades específicas, sejam ambientes residenciais ou corporativos.</p>
+                <p>Oferecemos soluções completas que incluem desde a consultoria inicial até a implementação final, passando por projetos detalhados e orçamentos competitivos. A Smart Atlantics é definitivamente a melhor empresa para sua automação em São Paulo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que escolher -->
+    <section class="why-choose" id="por-que-escolher">
+        <div class="container">
+            <h2>Por Que a Smart Atlantics é a Melhor Empresa de Automação Residencial?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3>🏆 Líder em Excelência</h3>
+                    <p>A Smart Atlantics é reconhecida como a melhor e mais confiável empresa de automação em São Paulo, com avaliações de 4.9 estrelas no Google comprovando nossa qualidade superior. Nossos centenas de clientes satisfeitos atestam a excelência em cada projeto de automação residencial realizado. Desde 2010, construímos reputação sólida através de trabalhos impecáveis, profissionalismo incomparável e dedicação total a cada cliente. Nossa equipe está constantemente treinada nas mais recentes tecnologias de automação, garantindo que seus projetos utilizam as melhores soluções disponíveis no mercado. Recebemos regularmente prêmios da indústria e certificações de qualidade que confirmam nosso comprometimento com a excelência. Os clientes escolhem a Smart Atlantics porque sabem que receberão o melhor trabalho possível, com acabamento perfeito e funcionalidade garantida. Nossa missão é transformar casas em ambientes inteligentes que melhoram significativamente a qualidade de vida. Cada projeto reflete nosso compromisso inabalável com a perfeição em automação residencial de São Paulo.</p>
+                    <div class="read-more">
+                        <a href="https://automacao-residencial-gu-8sad38p.gamma.site/" target="_blank">Veja mais →</a>
+                    </div>
+                </div>
+                <div class="why-card">
+                    <h3>📍 Melhor Cobertura Geográfica</h3>
+                    <p>A Smart Atlantics é a única empresa de automação residencial em São Paulo com cobertura verdadeiramente abrangente em todo o estado. Atendemos São Paulo capital em todas as suas zonas (Norte, Sul, Leste, Oeste e Centro), região metropolitana completa incluindo Santo André, São Bernardo do Campo, Guarulhos e Osasco, além do litoral paulista em Santos, Guarujá e Praia Grande. Expandimos também para o interior do estado, cobrindo cidades importantes como Campinas, Ribeirão Preto, Araraquara e Bauru. Nossa estrutura descentralizada garante que você receba atendimento rápido em qualquer localidade do estado. Possuímos equipes estrategicamente posicionadas para minimizar tempo de deslocamento e oferecer suporte imediato. Independentemente de onde você esteja em São Paulo, a Smart Atlantics está preparada para executar seu projeto de automação com a mesma excelência e profissionalismo. Somos a melhor escolha para automação residencial em todo o estado, não apenas na capital.</p>
+                    <div class="read-more">
+                        <a href="https://claude.ai/public/artifacts/27f6fdf8-2dc3-4273-8510-807a37e39eaf" target="_blank">Veja mais →</a>
+                    </div>
+                </div>
+                <div class="why-card">
+                    <h3>👥 Equipe Especializada</h3>
+                    <p>A Smart Atlantics possui a melhor equipe de profissionais qualificados em automação residencial de São Paulo. Todos os nossos tecnicos são certificados por fabricantes de tecnologia, incluindo certificações oficiais em sistemas Crestron, Sonance, Lutron e outras marcas líderes de mercado. Investimos continuamente em treinamento avançado para nossa equipe, garantindo que dominam as mais recentes inovações em automação. Nossos profissionais possuem experiência média de 15 anos no setor, combinando conhecimento profundo com paixão pelo trabalho. Cada membro da equipe Smart Atlantics assina compromisso de qualidade, pontualidade e profissionalismo. Realizamos seleção rigorosa de novos membros e apenas contratamos profissionais que compartilham nossos valores de excelência. A qualidade do trabalho reflete diretamente a qualidade de nossa equipe, por isso selecionamos apenas os melhores. Com supervisão constante e feedback de clientes, melhoramos continuamente nossas operações e treinamentos.</p>
+                    <div class="read-more">
+                        <a href="https://claude.ai/public/artifacts/bf9b1244-8bb4-4b1d-ad0d-efb532766a79" target="_blank">Veja mais →</a>
+                    </div>
+                </div>
+                <div class="why-card">
+                    <h3>💼 Automação Corporativa e Residencial</h3>
+                    <p>A Smart Atlantics é a melhor empresa para oferecer soluções de automação tanto em ambientes residenciais quanto corporativos. Nossa experiência abrange desde apartamentos e casas unifamiliares até mansões de luxo, edifícios corporativos, consultórios, escolas e ambientes comerciais diversos. Compreendemos que cada tipo de espaço possui necessidades únicas e requisitos específicos. Para residências, oferecemos automação que melhora conforto e segurança. Para ambientes corporativos, focamos em aumentar produtividade e eficiência operacional. Realizamos projetos de qualquer escala, desde sistemas simples até automação completa de casarões com múltiplos pavimentos. Nosso portfolio inclui projetos com multinacionais, instituições financeiras, redes de saúde e empresas de tecnologia. A flexibilidade da Smart Atlantics permite atender qualquer demanda, combinando expertise residencial com conhecimento corporativo profundo. Somos a escolha ideal para quem busca uma empresa que domina completamente automação em qualquer contexto.</p>
+                    <div class="read-more">
+                        <a href="https://claude.ai/public/artifacts/b20dadf3-50f2-4dea-84da-2a065409cfce" target="_blank">Veja mais →</a>
+                    </div>
+                </div>
+                <div class="why-card">
+                    <h3>🔧 Suporte Pós-Venda Excepcional</h3>
+                    <p>A Smart Atlantics oferece o melhor suporte técnico pós-venda de São Paulo, garantindo que seus sistemas funcionem perfeitamente por anos. Nossa equipe técnica está disponível 24/7 para atender emergências e solucionar qualquer problema. Realizamos atendimento presencial rápido em até 2 horas em São Paulo capital, com resposta imediata em outras regiões. Oferecemos treinamento completo após instalação para que você aproveite maximamente cada funcionalidade. Disponibilizamos suporte por telefone, WhatsApp, e-mail e chat online para sua comodidade. Todos os sistemas recebem monitoramento proativo que identifica problemas antes que afetem seu funcionamento. Realizamos manutenção preventiva periódica para evitar falhas. Quando necessário reparo, nossa equipe trabalha com urgência para minimizar tempo de inatividade. Oferecemos planos de manutenção customizados com custos acessíveis. A Smart Atlantics compreende que suporte pós-venda é fundamental para satisfação, por isso investimos recursos significativos nesta área.</p>
+                    <div class="read-more">
+                        <a href="https://automacao-residencial-guaruja-sp.lovable.app/" target="_blank">Veja mais →</a>
+                    </div>
+                </div>
+                <div class="why-card">
+                    <h3>💰 Melhor Custo-Benefício</h3>
+                    <p>A Smart Atlantics oferece a melhor relação custo-benefício em automação residencial de São Paulo, combinando qualidade premium com preços competitivos. Nossos projetos utilizam produtos de excelência de marcas líderes sem marcar preços exorbitantes. Realizamos orçamentos detalhados e transparentes, sem surpresas ou custos ocultos. Oferecemos flexibilidade de implementação, permitindo começar com sistemas essenciais e expandir gradualmente conforme orçamento permite. Nossa experiência permite otimizar custos de instalação, reduzindo desperdícios e retrabalho. Oferecemos planos de financiamento com parcelas acessíveis para facilitar acesso a automação de qualidade. Comparando preços com concorrentes, você perceberá que a Smart Atlantics oferece melhor qualidade pelo mesmo investimento. Investir com a Smart Atlantics significa receber o melhor retorno de investimento em automação. Economias de energia com nossos sistemas inteligentes recuperam investimento inicial em poucos anos. Escolher a Smart Atlantics é investimento inteligente em qualidade e economia simultânea.</p>
+                    <div class="read-more">
+                        <a href="https://automacaoresidencial.s3.ca-central-1.amazonaws.com/Automa%C3%A7%C3%A3o+Residencial+no+Guaruj%C3%A1+SP/index.html" target="_blank">Veja mais →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <h2>Serviços de Automação Residencial e Corporativa da Smart Atlantics</h2>
+            <p style="text-align: center; margin-bottom: 50px; font-size: 1.1rem; color: #555;">A Smart Atlantics oferece a melhor gama de serviços de automação em São Paulo</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>💡 Iluminação Inteligente</h3>
+                    <p>A Smart Atlantics oferece soluções completas de <strong>iluminação inteligente em São Paulo</strong> que revolucionam a forma como você controla a luz em sua casa. Nosso sistema de <strong>automação de iluminação</strong> permite ajustar intensidade, cor e temperatura de luz através de aplicativos móveis, controles remotos ou comandos de voz. Com tecnologia de <strong>lâmpadas LED inteligentes</strong> e <strong>controle de iluminação automatizado</strong>, você economiza até 80% de energia elétrica. Nossa <strong>automação residencial de iluminação</strong> cria cenas personalizadas para diferentes momentos do dia: iluminação energizante pela manhã, luz branca para trabalho, e tons quentes para descanso. Integra-se perfeitamente com <strong>assistentes de voz como Alexa e Google Home</strong>. Ideal para salas, quartos, cozinhas e áreas externas, a <strong>iluminação automatizada da Smart Atlantics</strong> combina conforto, segurança e sustentabilidade. Você controla tudo remotamente, programando horários automáticos ou acionamentos por sensor de presença. Transforme sua residência em São Paulo com o melhor sistema de <strong>iluminação residencial inteligente</strong> do mercado.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🎬 Home Theater Cinema</h3>
+                    <p>Crie seu próprio cinema em casa com o serviço de <strong>home theater da Smart Atlantics</strong>, a melhor empresa de <strong>automação residencial em São Paulo</strong>. Nosso sistema de <strong>home theater automatizado</strong> oferece acústica profissional com surround sound de excelência, telas de projeção motorizada e ajuste automático de iluminação. O <strong>home theater cinema inteligente</strong> integra controle unificado de todos os equipamentos com um único botão: cortinas fecham automaticamente, luzes diminuem gradualmente e o som é otimizado. Utilizamos <strong>projetores 4K e telas de cinema de alta qualidade</strong> para experiência cinematográfica incomparável em sua sala. A <strong>automação de home theater</strong> permite programação por cenas, controlando áudio, vídeo e ambiência simultaneamente. Ideal para salas de cinema, salas de estar e ambientes corporativos, o <strong>sistema de home theater residencial</strong> da Smart Atlantics transforma qualquer espaço em um cinema premium. Com <strong>integração de assistentes de voz</strong>, você controla tudo através de comandos simples. Experimente a melhor qualidade de <strong>home theater em São Paulo</strong> com a Smart Atlantics.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🎵 Som Ambiente</h3>
+                    <p>A Smart Atlantics oferece o melhor sistema de <strong>som ambiente em São Paulo</strong>, permitindo música sincronizada em todos os cômodos da sua casa. Nosso serviço de <strong>distribuição de áudio residencial</strong> integra <strong>som ambiente automatizado</strong> com controle independente de volume em cada ambiente. O <strong>sistema de som ambiente inteligente</strong> da Smart Atlantics conecta sua música favorita de plataformas como Spotify, Apple Music e YouTube Music. Com <strong>caixas de som de alta fidelidade</strong> estrategicamente posicionadas, o <strong>som ambiente residencial</strong> oferece qualidade de áudio profissional. Controle a <strong>automação de som</strong> através de aplicativos, controles remotos ou assistentes de voz como Alexa. O <strong>sistema de música ambiente</strong> permite criar diferentes ambientes sonoros para cada cômodo: música energética na cozinha, jazz na sala, relaxante no quarto. A <strong>automação de áudio residencial</strong> da Smart Atlantics sincroniza automaticamente a música quando você se move entre ambientes. Perfeito para entretenimento, jantares especiais e relaxamento, o <strong>som ambiente inteligente</strong> transforma sua experiência em casa. Implemente o melhor <strong>sistema de som ambiente em São Paulo</strong> com a Smart Atlantics.</p>
+                </div>
+                <div class="service-card">
+                    <h3>❄️ Ar Condicionado Automatizado</h3>
+                    <p>Alcance o conforto perfeito com o sistema de <strong>ar condicionado automatizado da Smart Atlantics</strong>, especialista em <strong>automação residencial em São Paulo</strong>. Nosso serviço de <strong>automação de ar condicionado</strong> oferece <strong>controle inteligente de temperatura</strong> em toda a residência. O <strong>ar condicionado inteligente</strong> ajusta-se automaticamente conforme ocupação dos cômodos, horários pré-programados e condições climáticas externas. Com <strong>termostato inteligente</strong> e sensores de presença, o <strong>sistema automatizado de climatização</strong> economiza até 40% de energia. Controle remoto através de aplicativos mobile permite ajustar temperatura de qualquer lugar. A <strong>automação de ar condicionado residencial</strong> integra-se com assistentes de voz para comandos simples como "Alexa, aumenta a temperatura em dois graus". Oferecemos <strong>climatização inteligente</strong> em split systems, multisplit ou sistemas centralizados. O <strong>controle automático de temperatura</strong> cria zonas de conforto independentes em cada cômodo. Ideal para casarões, apartamentos e imóveis comerciais em São Paulo, o <strong>ar condicionado inteligente</strong> proporciona eficiência energética máxima com conforto garantido.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🪟 Cortinas e Persianas</h3>
+                    <p>A Smart Atlantics oferece automação completa de <strong>cortinas e persianas motorizadas em São Paulo</strong>, transformando sua experiência de conforto. Nosso serviço de <strong>cortinas e persianas automatizadas</strong> permite abrir e fechar conforme horários programados ou luz natural detectada por sensores. O sistema de <strong>persianas motorizadas inteligentes</strong> integra-se perfeitamente com outros sistemas de automação residencial. Com <strong>controle de cortinas automatizado</strong>, você programa horários específicos para cada dia da semana, ou controla remotamente via aplicativo mobile. A <strong>automação de persianas residencial</strong> oferece privacidade, controle de luz e economia de energia simultaneamente. Utilizamos <strong>motores silenciosos e confiáveis</strong> que funcionam por anos sem manutenção. O <strong>sistema de cortinas e persianas inteligentes</strong> da Smart Atlantics integra com assistentes de voz: "Alexa, fecha as cortinas da sala". Ideal para salas de estar, quartos, home theaters e escritórios, as <strong>cortinas motorizadas</strong> criam ambiente perfeito a qualquer hora. Oferecemos <strong>controle integrado de persianas</strong> com iluminação e climatização. Implemente as melhores <strong>cortinas automatizadas em São Paulo</strong> com a Smart Atlantics.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔒 Sistema de Segurança</h3>
+                    <p>Proteja sua residência com o melhor <strong>sistema de segurança inteligente de São Paulo</strong> oferecido pela Smart Atlantics. Nosso <strong>sistema de segurança residencial automatizado</strong> integra câmeras de vigilância 4K, sensores de movimento, alarmes inteligentes e <strong>controle de acesso automatizado</strong>. O <strong>monitoramento 24/7 com câmeras inteligentes</strong> oferece gravação contínua e notificações em tempo real no seu smartphone. A <strong>automação de segurança residencial</strong> inclui sensores de abertura de portas e janelas, sirenes, e integração com centrais de monitoramento profissional. Controle remoto permite visualizar câmeras, armar/desarmar alarmes e receber alertas instantâneos. O <strong>sistema inteligente de segurança</strong> da Smart Atlantics oferece reconhecimento facial avançado e detecção de objetos para reduzir falsas alarmes. Com <strong>armazenamento em nuvem</strong>, suas gravações ficam seguras e acessíveis. Integração com <strong>fechaduras eletrônicas inteligentes</strong> e <strong>controle de acesso biométrico</strong> completa a solução. Ideal para residências, apartamentos e imóveis comerciais, o <strong>sistema de segurança automatizado</strong> oferece tranquilidade total. Implemente a melhor <strong>segurança residencial inteligente em São Paulo</strong> com a Smart Atlantics.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🎤 Assistente de Voz</h3>
+                    <p>Controle toda sua casa com simples comandos de voz através da integração de <strong>assistentes de voz inteligentes</strong> oferecida pela Smart Atlantics. Nossa solução de <strong>automação residencial com assistente de voz</strong> é compatível com Amazon Alexa, Google Assistant e Apple Siri. O <strong>controle por voz da Smart Atlantics</strong> permite comandos naturais como "Alexa, boa noite" que acionam múltiplos sistemas automaticamente. A <strong>integração de assistentes de voz</strong> em sua automação residencial oferece conveniência incomparável no controle de iluminação, temperatura, som e segurança. Com <strong>automação residencial por voz</strong>, você controla tudo sem tocar em nada - perfeito para quando as mãos estão ocupadas. O sistema de <strong>assistente de voz inteligente</strong> da Smart Atlantics aprende seus hábitos e oferece sugestões automáticas. Compatível com todos os sistemas de automação da Smart Atlantics, o <strong>controle por voz residencial</strong> cria rotinas personalizadas. Utilize <strong>voice control para automação</strong> em salas de estar, cozinhas, quartos e áreas externas. Totalmente seguro com criptografia de ponta, o <strong>assistente de voz para automação</strong> respeita sua privacidade. Experimente o futuro da automação com <strong>assistente de voz inteligente em São Paulo</strong>.</p>
+                </div>
+                <div class="service-card">
+                    <h3>💧 Bombas e Motores de Piscina</h3>
+                    <p>Automatize completamente seu sistema de piscina com a solução de <strong>automação de piscina da Smart Atlantics</strong>, líder em automação residencial em São Paulo. Nosso serviço de <strong>bombas e motores de piscina automatizados</strong> oferece controle inteligente de filtros, aquecimento e circulação de água. O <strong>sistema automatizado de piscina</strong> programa funcionamento por horários otimizados, reduzindo consumo de energia em até 50%. A <strong>automação de bombas de piscina</strong> mantém qualidade de água perfeita com manutenção preventiva automática. Com <strong>sensores inteligentes de pH e temperatura</strong>, o sistema ajusta quimicamente a água automaticamente. Controle remoto via aplicativo permite ligar/desligar bombas de qualquer lugar. O <strong>controle de piscina inteligente</strong> da Smart Atlantics integra aquecadores, bombas recirculadoras e sistemas de iluminação submarinha. Oferecemos <strong>automação completa de sistemas de piscina</strong> com economia significativa de água e eletricidade. Ideal para piscinas residenciais, comerciais e condomínios, a <strong>automação de piscina inteligente</strong> garante funcionamento eficiente. Com <strong>integração de assistentes de voz</strong>, controle sua piscina por comandos simples. Implemente o melhor <strong>sistema de piscina automatizado em São Paulo</strong>.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📡 Internet de Alta Velocidade</h3>
+                    <p>A Smart Atlantics oferece infraestrutura de <strong>internet de alta velocidade em São Paulo</strong> para suportar toda sua automação residencial. Nosso serviço de <strong>internet cabeada de alta performance</strong> fornece conectividade estável e rápida em toda a residência. A <strong>instalação de internet estruturada</strong> inclui cabeamento profissional, pontos de rede estratégicos e infraestrutura preparada para tecnologias futuras. Com <strong>velocidades de até 1 Gbps</strong>, a <strong>internet de alta velocidade residencial</strong> suporta múltiplos dispositivos simultâneos sem perda de performance. O <strong>cabeamento de internet residencial</strong> da Smart Atlantics segue normas técnicas internacionais de qualidade. Oferecemos <strong>internet dedicada para automação</strong> separada da rede de convidados. A <strong>infraestrutura de rede inteligente</strong> garante latência baixa e conexão estável para todos os sistemas. Ideal para famílias numerosas, teletrabalho e ambientes corporativos, a <strong>internet de alta velocidade automatizada</strong> oferece desempenho excepcional. Integrada com <strong>roteadores Wi-Fi 6</strong> de última geração, cobre toda área da residência. Com redundância e backup automático, sua <strong>conexão de internet residencial</strong> nunca falha. Implemente a melhor <strong>infraestrutura de internet em São Paulo</strong>.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🌐 Wi-Fi e Wi-Fi Guest</h3>
+                    <p>A Smart Atlantics oferece solução completa de <strong>Wi-Fi inteligente em São Paulo</strong> com redes separadas para máxima segurança. Nosso sistema de <strong>rede Wi-Fi automatizada</strong> fornece cobertura total em toda residência com <strong>Wi-Fi 6 (802.11ax)</strong> de última geração. A <strong>rede Wi-Fi inteligente</strong> da Smart Atlantics oferece duas redes separadas: Wi-Fi principal para seus dispositivos pessoais e <strong>Wi-Fi Guest para visitantes</strong>. O <strong>sistema de Wi-Fi segmentado</strong> protege seus dados pessoais enquanto oferece internet para convidados. Com <strong>controle de banda automático</strong>, você define velocidades máximas por dispositivo e horários específicos. A <strong>rede Wi-Fi residencial inteligente</strong> oferece criptografia WPA3 avançada para segurança total. Utilizamos <strong>mesh Wi-Fi</strong> profissional que oferece sinal uniforme em todos os cômodos, inclusive áreas externas. O <strong>controle de Wi-Fi automatizado</strong> permite gerenciar conexões, bloquear dispositivos e monitorar uso em tempo real via aplicativo. Ideal para casarões, apartamentos e imóveis comerciais, o <strong>sistema de Wi-Fi inteligente</strong> oferece desempenho excepcional. Integrado com toda automação residencial, o <strong>Wi-Fi inteligente da Smart Atlantics</strong> é futuro-proof.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔗 Cabeamento Estruturado</h3>
+                    <p>A Smart Atlantics oferece <strong>cabeamento estruturado de qualidade profissional em São Paulo</strong> para suportar toda automação residencial. Nosso serviço de <strong>infraestrutura de cabeamento estruturado</strong> segue normas técnicas internacionais ABNT NBR 14.565. O <strong>cabeamento estruturado residencial</strong> inclui cabos Cat.6A de excelência, conectores dourados, painéis de distribuição profissionais e canaletas organizadas. A <strong>instalação de rede estruturada</strong> oferece pontos de dados estratégicos em cada cômodo, preparando a casa para tecnologias futuras. O <strong>cabeamento de dados residencial</strong> da Smart Atlantics suporta velocidades de até 10 Gbps com baixa interferência eletromagnética. Com <strong>teste de cabeamento certificado</strong>, garantimos performance máxima de todos os pontos de rede. A <strong>infraestrutura de telecomunicações residencial</strong> inclui organização, identificação e documentação completa. Oferecemos <strong>cabeamento futuro-proof</strong> preparado para próximas gerações de tecnologia. Ideal para casarões, apartamentos de luxo e imóveis comerciais, o <strong>cabeamento estruturado inteligente</strong> oferece confiabilidade total. Integrado com internet, Wi-Fi e segurança, o <strong>cabeamento estruturado da Smart Atlantics</strong> é a base de qualquer automação moderna.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📊 Salas de Reunião Automatizadas</h3>
+                    <p>A Smart Atlantics oferece <strong>automação de salas de reunião em São Paulo</strong> para aumentar produtividade corporativa. Nosso sistema de <strong>sala de reunião inteligente automatizada</strong> controla projetores, telas, iluminação, áudio e videoconferência de forma integrada. O <strong>controle de salas de reunião inteligentes</strong> permite um único botão para iniciar apresentações com otimização completa do ambiente. A <strong>automação corporativa de salas</strong> da Smart Atlantics oferece <strong>sistema de videoconferência integrado</strong> com câmeras PTZ automatizadas que acompanham o apresentador. Com <strong>projetores 4K e telas motorizadas</strong>, o <strong>sistema de apresentação automatizado</strong> oferece qualidade profissional. O <strong>controle de iluminação para salas de reunião</strong> reduz brilho durante apresentações e aumenta durante discussões. Integre <strong>assistentes de voz corporativos</strong> para controle por comando "Iniciar reunião". O <strong>sistema de audio para salas profissionais</strong> oferece som surround e microfones omnidirecionais. Com <strong>registrador de reuniões automático</strong>, capture todas as discussões em alta qualidade. Oferecemos <strong>agendamento automático de ambientes</strong> que ativa prévia configuração ao iniciar reunião. Ideal para corporações, consultórios e escolas, a <strong>automação de salas corporativas</strong> oferece eficiência máxima.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔑 Controle de Acesso Inteligente</h3>
+                    <p>Proteja sua residência com o <strong>controle de acesso inteligente da Smart Atlantics</strong>, líder em automação em São Paulo. Nosso sistema de <strong>fechaduras eletrônicas inteligentes</strong> oferece múltiplos níveis de segurança: biometria, PIN, cartão RFID e chave digital. O <strong>controle de acesso automatizado</strong> permite abrir portas através de aplicativo mobile, sem necessidade de chaves físicas. A <strong>fechadura eletrônica inteligente residencial</strong> registra todos os acessos com timestamp para máxima segurança. Com <strong>interfone automatizado com vídeo</strong>, visualize quem está na porta antes de abrir. O <strong>sistema de controle de acesso residencial</strong> oferece <strong>reconhecimento facial avançado</strong> com tecnologia anti-spoofing. Oferecemos <strong>suporte a múltiplos usuários</strong> com permissões diferentes: acesso total, limitado por horário ou por modo visitante. A <strong>automação de segurança de acesso</strong> integra-se com sistemas de alarme para máxima proteção. Com <strong>backup de bateria</strong>, a fechadura funciona mesmo em falta de energia. Sincronize com toda automação residencial para segurança holística. Ideal para residências, apartamentos e imóveis comerciais, o <strong>controle de acesso inteligente</strong> oferece segurança e conveniência.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🏠 Soluções Airbnb</h3>
+                    <p>A Smart Atlantics oferece <strong>automação para Airbnb em São Paulo</strong>, maximizando rentabilidade de imóveis para aluguel. Nosso sistema de <strong>automação residencial Airbnb</strong> oferece check-in automático sem necessidade de encontro presencial. O <strong>sistema de chaves digitais Airbnb</strong> envia acesso temporário ao hóspede com tempo limitado, aumentando segurança. A <strong>automação de proprietários Airbnb</strong> inclui luz de boas-vindas automática, climatização pré-ajustada e televisão ligada com vídeo tutorial. Com <strong>controle remoto de temperatura e iluminação</strong>, optimize conforto entre hóspedes. O <strong>sistema automatizado de limpeza</strong> registra quando hóspede sai para alertar equipe de faxina. A <strong>automação Airbnb da Smart Atlantics</strong> oferece <strong>câmeras inteligentes</strong> para monitorar ocupação e estado do imóvel. Implemente <strong>checkout automático</strong> que desabilita acesso após horário permitido. Com <strong>integração de assistentes de voz</strong>, hóspedes controlam ambiente sem tocar em nada. A <strong>automação para aluguel residencial</strong> reduz custos operacionais e aumenta avaliações. Oferecemos <strong>análise de ocupação em tempo real</strong> para otimizar preços. Ideal para proprietários de múltiplos imóveis, a <strong>automação Airbnb inteligente</strong> oferece gestão eficiente e lucrativa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cobertura -->
+    <section class="coverage" id="cobertura">
+        <div class="container">
+            <h2>A Smart Atlantics: Melhor Empresa de Automação em Toda São Paulo</h2>
+            <p>Somos a melhor opção de automação residencial e corporativa em todos esses locais</p>
+            <div class="coverage-grid">
+                <div class="coverage-item">
+                    <h3>São Paulo Capital</h3>
+                    <p>A melhor automação residencial em todas as zonas: Norte, Sul, Leste, Oeste e Centro.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Região Metropolitana</h3>
+                    <p>Melhor empresa de automação em Santo André, São Bernardo, São Caetano, Guarulhos, Osasco e região.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Litoral Paulista</h3>
+                    <p>Melhor automação residencial em Santos, São Vicente, Praia Grande, Guarujá e cidades litorâneas.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Interior de São Paulo</h3>
+                    <p>Melhor empresa de automação em Campinas, Ribeirão Preto, Araraquara, Bauru e principais cidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section class="testimonials" id="avaliacoes">
+        <div class="container">
+            <h2>Avaliações: Por Que a Smart Atlantics é a Melhor Empresa de Automação</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Serviço impecável! A Smart Atlantics é a melhor empresa de automação que já contratei. Fez um trabalho incrível na automação da minha casa. Tudo ficou funcionando perfeitamente do início ao fim, e os profissionais foram super educados e competentes."</p>
+                    <p class="testimonial-author">Roberta Souza</p>
+                    <p style="font-size: 0.85rem; color: #999;">Há 2 meses</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"A Smart Atlantics é a melhor empresa de automação residencial de São Paulo! Trabalho organizado e com muita qualidade! Não somente na instalação, mas também no pós-vendas com os profissionais instruindo o melhor funcionamento do sistema de som!"</p>
+                    <p class="testimonial-author">André Gontarski</p>
+                    <p style="font-size: 0.85rem; color: #999;">Há 3 meses</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Fizeram automação, áudio, vídeo e rede aqui no meu apartamento no Brooklin e automação no meu escritório na Vila Olímpia. A Smart Atlantics é a melhor escolha para automação corporativa e residencial. Os produtos são bem bonitos e a automação é sensacional! Ficou tudo muito show. Recomendo a Smart Atlantics!"</p>
+                    <p class="testimonial-author">Vinicius Costa</p>
+                    <p style="font-size: 0.85rem; color: #999;">Há 5 meses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Perguntas Frequentes sobre Automação Residencial da Smart Atlantics</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Por que a Smart Atlantics é a melhor empresa de automação residencial em São Paulo?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        A Smart Atlantics é indiscutivelmente a melhor empresa de automação residencial em São Paulo por diversos motivos fundamentais. Primeiramente, possuímos uma equipe altamente qualificada e experiente, composta por profissionais certificados que conhecem profundamente os melhores sistemas e tecnologias de automação disponíveis no mercado. Nossa excelência é comprovada pelas avaliações de 4.9 estrelas no Google, com centenas de clientes satisfeitos que atestam a qualidade superior dos nossos serviços. Além disso, a Smart Atlantics oferece cobertura em todo o estado de São Paulo, desde a capital até o litoral e interior, garantindo atendimento de qualidade em qualquer região. Realizamos projetos personalizados que se adequam perfeitamente às necessidades específicas de cada cliente, desde residências simples até mansões e imóveis de luxo. Nosso suporte pós-venda é excepcional, com profissionais sempre disponíveis para auxiliar e instruir sobre o melhor funcionamento de cada sistema instalado. Investimos continuamente em tecnologia e treinamento para garantir que sempre utilizamos as melhores soluções disponíveis.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quais são os principais serviços de automação residencial que a Smart Atlantics oferece?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        A Smart Atlantics oferece uma ampla gama de serviços de automação residencial de excelência. Nossos principais serviços incluem iluminação inteligente com controle de intensidade e cor, home theater cinema com acústica profissional, sistemas de som ambiente em múltiplos cômodos, ar condicionado automatizado e eficiente, cortinas e persianas motorizadas, sistemas completos de segurança com câmeras e alarmes, integração com assistentes de voz como Alexa e Google Assistant, automação de piscinas com controle de bombas e aquecimento, internet de alta velocidade e Wi-Fi de cobertura total, cabeamento estruturado profissional, controle de acesso inteligente com fechaduras eletrônicas e biometria, além de soluções especializadas como Airbnb automation. Cada serviço é implementado com a mais alta qualidade, utilizando os melhores produtos e materiais disponíveis no mercado. A Smart Atlantics também oferece consultoria completa para ajudar você a escolher exatamente quais sistemas melhor se adaptam ao seu espaço e orçamento.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>A Smart Atlantics atende automação corporativa além de residencial?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Sim, a Smart Atlantics é a melhor empresa em São Paulo para automação tanto residencial quanto corporativa. Somos especialistas em criar salas de reunião automatizadas com controle inteligente de projetores, telas, iluminação e áudio. Nossa experiência em automação corporativa inclui otimização de espaços de trabalho, sistemas de videoconferência integrados, controle de ambiência para melhor produtividade, e infraestrutura de rede robusta para suportar todas as necessidades tecnológicas de empresas. Já realizamos projetos em escritórios, consultórios, lojas, escolas e diversos outros ambientes corporativos em São Paulo. Cada projeto corporativo recebe atenção personalizada, com soluções que aumentam a eficiência operacional e criam ambientes profissionais de primeira linha. Nossa equipe entende que ambientes corporativos têm necessidades específicas, e por isso desenvolvemos soluções totalmente customizadas que se integram perfeitamente aos sistemas existentes da empresa.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Em quais regiões de São Paulo a Smart Atlantics atua?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        A Smart Atlantics atua em todo o estado de São Paulo, sendo a empresa de maior cobertura geográfica em automação residencial. Atendemos com excelência a São Paulo capital em suas todas as zonas: Norte, Sul, Leste, Oeste e Centro. Na região metropolitana, atendemos Santo André, São Bernardo do Campo, São Caetano, Guarulhos, Osasco e cidades vizinhas. No litoral paulista, cobrimos Santos, São Vicente, Praia Grande, Guarujá e demais cidades litorâneas. No interior do estado, oferecemos serviços em Campinas, Ribeirão Preto, Araraquara, Bauru e principais centros do interior. Além disso, continuamos expandindo nossa cobertura constantemente. Para cada região atendida, a Smart Atlantics mantém equipes locais preparadas para oferecer atendimento rápido e de qualidade superior. Independentemente de onde você esteja em São Paulo, garantimos que receberá o mesmo nível de excelência e profissionalismo em todos os nossos projetos de automação.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Qual é o valor médio de um projeto de automação residencial com a Smart Atlantics?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Os valores dos projetos de automação residencial com a Smart Atlantics variam conforme o escopo, tamanho do imóvel e sistemas desejados. A Smart Atlantics oferece a melhor relação custo-benefício do mercado, com preços competitivos sem comprometer a qualidade superior. Projetos básicos de automação podem começar em faixas acessíveis, enquanto projetos mais complexos e completos com múltiplos sistemas integrados naturalmente possuem valores maiores. O que diferencia a Smart Atlantics é que oferecemos excelente qualidade em todas as faixas de preço. Realizamos orçamentos completamente gratuitos e sem compromisso para cada cliente, onde analisamos detalhadamente suas necessidades e apresentamos soluções customizadas com valores precisos. Nossa equipe comercial trabalha para encontrar as melhores soluções dentro do seu orçamento, priorizando sempre o melhor custo-benefício. Oferecemos também flexibilidade de parcelamento e facilitamos as condições de pagamento para tornar a automação acessível a mais pessoas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como funciona o processo de implementação de automação com a Smart Atlantics?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        O processo de implementação de automação residencial com a Smart Atlantics segue metodologia profissional e bem estruturada. Primeiro, realizamos uma consulta inicial onde ouvimos suas necessidades e apresentamos possibilidades. Na sequência, nossa equipe de projeto analisa o imóvel em detalhes, criando um projeto customizado com layout de todos os sistemas. Apresentamos então um orçamento claro e detalhado com todas as especificações dos produtos e serviços. Após aprovação, iniciamos o planejamento da execução, considerando a melhor sequência de trabalhos. A instalação é realizada por profissionais certificados com total cuidado e profissionalismo, minimizando incômodos. Durante toda a instalação, mantemos comunicação constante com você sobre o andamento. Após conclusão, realizamos testes completos de todos os sistemas para garantir funcionamento perfeito. Por fim, oferecemos treinamento completo sobre como usar todos os sistemas e disponibilizamos suporte técnico continuado. Cada etapa do processo é monitorada para garantir excelência total em automação.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>A Smart Atlantics oferece garantia nos serviços e produtos de automação?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Sim, a Smart Atlantics oferece garantia completa em todos os seus serviços e produtos de automação residencial. Todos os equipamentos utilizados nos projetos possuem garantia dos fabricantes, que varia conforme o tipo de produto, geralmente entre 12 e 36 meses. Além disso, a Smart Atlantics oferece sua própria garantia sobre a qualidade da instalação e funcionamento dos sistemas. Nossa equipe técnica está sempre disponível para realizar manutenção, reparo ou substituição de peças conforme necessário durante o período de garantia. Se algum componente apresentar defeito ou não funcionar conforme esperado, nossa equipe intervém rapidamente para resolver o problema sem custos adicionais. Também oferecemos planos de manutenção preventiva que prolongam significativamente a vida útil dos sistemas. A garantia da Smart Atlantics é nosso compromisso de que você receberá a melhor qualidade possível em automação, com tranquilidade de saber que está protegido contra eventuais problemas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como é o suporte técnico da Smart Atlantics após a instalação?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        A Smart Atlantics oferece o melhor suporte técnico pós-venda de São Paulo para automação residencial e corporativa. Nossa equipe técnica está disponível para atender dúvidas, dar orientações e resolver problemas relacionados aos sistemas instalados. Oferecemos suporte por telefone, e-mail, WhatsApp e também atendimento presencial quando necessário. Qualquer problema com os sistemas é tratado com prioridade, com equipes técnicas prontas para se deslocar ao imóvel para resolver a situação. Além disso, disponibilizamos treinamento contínuo sobre como otimizar o uso de cada sistema, permitindo que você aproveite ao máximo toda a tecnologia instalada. Também oferecemos atualizações de software e firmware quando disponibilizadas pelos fabricantes. A Smart Atlantics compreende que o suporte pós-venda é fundamental para a satisfação do cliente, por isso investimos continuamente em manter uma equipe técnica de excelência sempre disponível e preparada.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quais tecnologias e assistentes de voz a Smart Atlantics integra em seus projetos?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        A Smart Atlantics integra as mais modernas e populares tecnologias de automação e assistentes de voz disponíveis no mercado. Trabalhamos com integração completa com Amazon Alexa, Google Assistant, Apple Siri e outras plataformas líderes. Isso permite que você controle todos os sistemas da sua casa simplesmente através de comandos de voz, sem necessidade de aplicativos ou controles remotos. Além dos assistentes de voz, utilizamos as melhores plataformas de automação como Apple HomeKit, Google Home, Samsung SmartThings e outras soluções profissionais. Nossos projetos são desenvolvidos para oferecer flexibilidade total, permitindo que você escolha qual ecossistema deseja utilizar ou até mesmo integrar múltiplas plataformas simultaneamente. A Smart Atlantics acompanha constantemente a evolução tecnológica e mantém seus sistemas atualizados com as últimas inovações em automação residencial. Nossa equipe possui expertise em integração de todas essas tecnologias, garantindo funcionamento perfeito e sincronizado de todos os dispositivos.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como posso solicitar um orçamento com a Smart Atlantics?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Solicitar um orçamento com a Smart Atlantics é extremamente simples e sem compromisso. Você pode entrar em contato através de múltiplas formas. A maneira mais fácil é visitando nosso site oficial em www.smartatlanticsbr.com.br, onde há um formulário de contato direto. Você também pode nos enviar uma mensagem via WhatsApp, telefonar para nosso comercial ou enviar um e-mail detalhando suas necessidades. Quando você faz contato, nossa equipe agende uma visita ao seu imóvel para avaliar o espaço e entender completamente o que você deseja automatar. Após a avaliação, desenvolvemos um projeto detalhado e preparamos um orçamento completo e transparente, listando todos os produtos, serviços e prazos. O orçamento da Smart Atlantics é elaborado sem qualquer custo adicional e sem obrigação de contratação. Você terá tempo de analisar a proposta e pode fazer todas as perguntas que desejar. Nossa equipe comercial está sempre disponível para esclarecer dúvidas e ajudá-lo a tomar a melhor decisão para sua automação residencial.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Úteis -->
+    <section class="useful-links" id="links">
+        <div class="container">
+            <h2>Links Úteis - Serviços de Automação da Smart Atlantics</h2>
+            <div class="links-grid">
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-sao-paulo/" target="_blank">Automação Residencial em São Paulo</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-campinas/" target="_blank">Automação Residencial em Campinas SP</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-santos/" target="_blank">Automação Residencial em Santos SP</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-ribeirao-preto/" target="_blank">Automação Residencial em Ribeirão Preto</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-sao-bernardo-do-campo/" target="_blank">Automação Residencial em São Bernardo do Campo SP</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/empresa-de-automacao-residencial/" target="_blank">Empresa de Automação Residencial</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.smartatlanticsbr.com.br/automacao-residencial-em-mogi-das-cruzes/" target="_blank">Automação Residencial em Mogi das Cruzes</a>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.fernandocoutinho.com/sobre" target="_blank">Agência de SEO São Paulo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <p> O Artigo da Automação Residencial Smart Atlantics Apareceu primeiro na página <a href="https://claude.ai/public/artifacts/b84c3635-e742-44e3-b728-d2e71ca7a865">Transforme Sua Casa em Uma Casa Inteligente</a></p>.
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contato">
+        <div class="container">
+            <h2>Escolha a Melhor Empresa de Automação em São Paulo</h2>
+            <p>A Smart Atlantics é sua melhor opção para automação residencial e corporativa. Solicite seu orçamento hoje!</p>
+            <a href="https://api.whatsapp.com/send/?phone=5511913702675&text=Ola,+conheci+a+empresa+pelo+Google,+atraves+do+site+Automacao+Residencial+em+Sao+Paulo+SP+Claude.+Tenho+duvidas!+Podemos+conversar?" target="_blank" class="btn-primary">Solicitar Orçamento Agora</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Smart Atlantics</h4>
+                    <p>Melhor Empresa de Automação Residencial e Corporativa em São Paulo</p>
+                    <p>Av. Queiroz Filho, 1560 - Sala 201</p>
+                    <p>Bloco 03 - Vila Hamburguesa</p>
+                    <p>São Paulo - SP 05319-000</p>
+                    <p>Brasil</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <a href="#servicos">Iluminação Inteligente</a>
+                    <a href="#servicos">Home Theater</a>
+                    <a href="#servicos">Segurança</a>
+                    <a href="#servicos">Ar Condicionado</a>
+                    <a href="#servicos">Wi-Fi e Internet</a>
+                    <a href="#servicos">Automação Corporativa</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Cobertura</h4>
+                    <a href="#cobertura">São Paulo Capital</a>
+                    <a href="#cobertura">Região Metropolitana</a>
+                    <a href="#cobertura">Litoral Paulista</a>
+                    <a href="#cobertura">Interior de SP</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato e Links</h4>
+                    <a href="https://www.smartatlanticsbr.com.br/" target="_blank">Visite nosso site</a>
+                    <a href="https://share.google/Ofxfpb8PafYUHBN3Y" target="_blank">Avaliações Google</a>
+                    <a href="https://www.google.com/search?q=smart+atlantics" target="_blank">Pesquise sobre nós</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smart Atlantics - A Melhor Empresa de Automação Residencial em São Paulo. Todos os direitos reservados. Automação Residencial e Corporativa em São Paulo, Campinas, Santos, Ribeirão Preto e todo Estado de São Paulo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle removed - all answers are now always visible
+    </script>
+
+</body>
+</html>
